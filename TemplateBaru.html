@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aktivasi Akun Emma AXA Mandiri</title>
+    <style>
+        /* Reset & Base Styles */
+        body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+        table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+        img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+        table { border-collapse: collapse !important; }
+        
+        body { 
+            height: 100% !important; 
+            margin: 0 !important; 
+            padding: 0 !important; 
+            width: 100% !important; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background-color: #fcfdfe; 
+            color: #334155; 
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Konfigurasi Variabel Button */
+        :root {
+            --btn-radius: 12px;
+            --btn-border: 3px;
+        }
+
+        /* Tata Letak */
+        .wrapper { width: 100%; table-layout: fixed; background-color: #fcfdfe; padding: 0; }
+        .main-container { width: 100%; max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(73, 77, 244, 0.08); border: 1px solid #f0f4ff; }
+        
+        /* Floating Header Section dengan Efek Glassmorphism (Design Apple) */
+        .floating-header {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            /* Latar belakang semi-transparan putih */
+            background-color: rgba(255, 255, 255, 0.65);
+            /* Efek Blur Kaca */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px); /* Dukungan Safari */
+            border-radius: 200px;
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            /* Border tipis untuk kesan pinggiran kaca */
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            /* Shadow yang lebih lembut dan luas */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            z-index: 10;
+        }
+        .header-logo {
+            height: 24px;
+            width: auto;
+            display: block;
+        }
+        .header-status-text {
+            font-size: 11px;
+            font-weight: 500;
+            color: #000000;
+            font-size: 15px;
+        }
+
+        /* Space Gambar Header Full Screen */
+        .header-banner-container {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+        .header-img-full {
+            display: block;
+            width: 100% !important;
+            height: auto !important;
+            border: 0;
+        }
+
+        /* STYLE KHUSUS BUTTON AKTIVASI DENGAN ANIMASI */
+        .btn-aktivasi-glow {
+            background: transparent !important;
+            padding: 14px 20px;
+            text-decoration: none;
+            border-radius: var(--btn-radius);
+            font-weight: 800;
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 14px;
+            text-transform: uppercase;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: none;
+            /* Animasi Glow Luar & Pulse (Membesar-Mengecil) */
+            animation: hk-glow linear 2s infinite, hk-pulse ease-in-out 2s infinite;
+            box-shadow: 0 10px 20px rgba(73, 77, 244, 0.15);
+        }
+
+        /* Layer Animasi Putar (Conic Gradient) */
+        .btn-aktivasi-glow::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            aspect-ratio: 1/1;
+            width: 300%; 
+            background: conic-gradient(
+                #fff 0%, 
+                #494df4 15%, 
+                #7b2ff7 50%, 
+                #494df4 85%, 
+                #fff 100%
+            );
+            animation: hk-spin linear 3s infinite;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        /* Lapisan Penutup Tengah (Latar Belakang Putih) */
+        .btn-aktivasi-glow::after {
+            content: "";
+            position: absolute;
+            top: var(--btn-border);
+            left: var(--btn-border);
+            right: var(--btn-border);
+            bottom: var(--btn-border);
+            background: #ffffff;
+            border-radius: calc(var(--btn-radius) - var(--btn-border));
+            z-index: 2;
+        }
+
+        /* Teks Button */
+        .btn-aktivasi-glow span {
+            position: relative;
+            z-index: 3;
+            color: #494df4;
+            display: block;
+        }
+
+        @keyframes hk-spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes hk-glow {
+            0% { box-shadow: 0 0 5px rgba(73, 77, 244, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(73, 77, 244, 0.5); }
+            100% { box-shadow: 0 0 5px rgba(73, 77, 244, 0.2); }
+        }
+
+        /* Animasi Pulse (Membesar-Mengecil Sedikit) */
+        @keyframes hk-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* Kotak Sapaan */
+        .greeting-box {
+            background-color: #f8fafc;
+            color: #1e293b;
+            padding: 15px 30px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .greeting-text { font-size: 13px; color: #64748b; margin-bottom: 4px; }
+        .customer-name { font-size: 16px; font-weight: 700; color: #1e293b; margin: 0; }
+
+        /* Bagian Konten Utama */
+        .content { padding: 20px 30px; }
+        .body-text { font-size: 14px; line-height: 1.6; color: #4b5563; margin-top: 0; margin-bottom: 20px; }
+        
+        /* Kartu Akun */
+        .account-card { 
+            background-color: #ffffff; 
+            border: 2px solid #494df4; 
+            border-radius: 16px; 
+            padding: 10px 20px 5px 20px;
+            margin-bottom: 25px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            color: #1e293b;
+            position: relative;
+            overflow: hidden;
+        }
+        .account-label { font-size: 11px; font-weight: 700; color: #64748b;  margin-bottom: 4px; }
+        .highlight-text { font-size: 16px; font-weight: 700; color: #494df4; line-height: 1.2; letter-spacing: 0.5px; }
+        .avatar-img { border-radius: 50%; border: 2px solid #f1f5f9; background-color: #f8fafc; }
+
+        /* Judul Seksi Layanan */
+        .section-title { 
+            font-size: 16px; font-weight: 800; color: #1e293b; line-height: 1.2; margin-bottom: 8px; 
+        }
+        
+        .service-banner-container {
+            width: 100%;
+            padding-bottom: 20px;
+        }
+        .service-img-full {
+            width: 100% !important;
+            height: auto !important;
+            border-radius: 12px;
+            display: block;
+        }
+
+        /* 1. SEKSI AKTIVASI */
+        .activation-banner {
+            background: linear-gradient(135deg, #7b2ff7 0%, #494df4 100%);
+            padding: 25px 30px;
+            border-radius: 16px;
+            text-align: left;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .activation-banner h3 {
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.9;
+        }
+        .activation-banner h2 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            line-height: 1.3;
+        }
+
+        /* 2. SEKSI SALIN URL */
+        .copy-section {
+            background-color: #ffffff;
+            border: 1px solid #f1f5f9;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .copy-label { font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+        .copy-title { font-size: 16px; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+        .copy-instruction { font-size: 13px; color: #64748b; line-height: 1.4; }
+        
+        .btn-dashed {
+            display: inline-block;
+            background-color: #ffffff;
+            border: 1.5px dashed #494df4;
+            padding: 10px 18px;
+            border-radius: 12px;
+            color: #494df4 !important;
+            font-weight: 700;
+            font-size: 12px;
+            text-decoration: none;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .copy-icon {
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 6px;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* 3. SEKSI VIDEO PANDUAN */
+        .video-banner-new {
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+        .video-label { font-size: 11px; font-weight: 700; color: #494df4; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+        .video-title { font-size: 16px; font-weight: 800; color: #1e293b; line-height: 1.2; margin-bottom: 8px; }
+        .video-desc { font-size: 13px; color: #475569; opacity: 0.9; line-height: 1.4; margin-bottom: 0; }
+        
+        .video-image-placeholder {
+            width: 100%;
+            height: 130px;
+            background-color: transparent;
+            border: none;
+            border-radius: 12px;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .video-image-placeholder img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center center !important;
+            display: block;
+        }
+
+        /* 4. Contact & Information Section */
+        .info-footer-text { font-size: 13px; color: #4b5563; line-height: 1.6; margin-bottom: 15px; }
+        .contact-list { list-style: none; padding: 0; margin: 15px 0; }
+        .contact-list li { margin-bottom: 8px; font-size: 13px; color: #334155; }
+        .contact-list b { color: #494df4; }
+
+        .meta-footer { font-size: 11px; color: #94a3b8; line-height: 1.8; text-align: center; padding: 15px 40px; background-color: #ffffff; border-top: 1px solid #f8faff; }
+
+        /* Tampilan Responsif Mobile */
+        @media screen and (max-width: 600px) {
+            .wrapper { padding: 0 !important; }
+            .content, .greeting-box { padding: 15px 20px !important; }
+            .main-container { border-radius: 0 !important; border: none; }
+            .side-stack { display: block !important; width: 100% !important; text-align: center !important; }
+            .copy-section .side-stack { display: table-cell !important; width: auto !important; text-align: left !important; }
+            .copy-section .side-stack[align="right"] { text-align: right !important; width: 135px !important; }
+            .copy-section .btn-dashed { padding: 10px 10px !important; font-size: 11px !important; }
+            .video-side-stack { display: block !important; width: 100% !important; }
+            .video-image-placeholder { margin-top: 15px; height: 150px; }
+            .copy-section { padding: 15px 20px !important; }
+            .activation-banner { padding: 20px !important; }
+            .account-card { padding: 7px 10px 3px 10px !important; }
+            .floating-header { top: 10px; left: 10px; right: 10px; padding: 6px 15px; }
+            .header-logo { height: 18px; }
+            .header-status-text { font-size: 9px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <table class="main-container" align="center">
+            <!-- Header/Hero with Floating Glass Section -->
+            <tr>
+                <td class="header-banner-container">
+                    <!-- FLOATING GLASS SECTION -->
+                    <div class="floating-header">
+                        <img src="images/logo.png" alt="AXA Mandiri Logo" class="header-logo">
+                    </div>
+                    
+                    <img src="images/header.svg" alt="Header Banner" class="header-img-full">
+                </td>
+            </tr>
+
+            <!-- Greeting Box -->
+            <tr>
+                <td class="greeting-box">
+                    <div class="greeting-text">Nasabah Yth,</div>
+                    <div class="customer-name">Bapak/Ibu Budi Santoso</div>
+                </td>
+            </tr>
+
+            <!-- Main Content Area -->
+            <tr>
+                <td class="content">
+                    <p class="body-text">
+                        Terima kasih atas kepercayaan Anda kepada AXA Mandiri.<br><br>
+                        Kami informasikan bahwa Anda telah memiliki akses ke Emma AXA Mandiri, asisten
+                        digital berbasis website dari AXA Mandiri yang berfungsi sebagai platform terpadu
+                        untuk memudahkan Anda dalam mengelola polis kapan saja dan di mana saja.
+                    </p>
+                    
+                    <div class="account-card">
+                        <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td width="60" valign="middle">
+                                    <img src="images/user.svg" width="35" class="avatar-img" alt="Avatar">
+                                </td>
+                                <td align="left" valign="middle" style="padding-left: 0px; line-height: 0.6;">
+                                    <div class="account-label">Username Akun Anda:</div>
+                                    <div class="highlight-text">budisansaxa</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="section-title">Layanan Emma AXA Mandiri</div>
+                    <p class="body-text" style="font-size: 13px; margin-bottom: 15px;">Melalui Emma AXA Mandiri, Anda dapat menikmati kemudahan layanan berikut:</p>
+                    
+                    <div class="service-banner-container">
+                        <img src="images/layanan.svg" class="service-img-full" alt="Layanan Emma AXA Mandiri">
+                    </div>
+
+                    <div style="height: 10px;"></div>
+
+                    <!-- 1. SEKSI AKTIVASI DENGAN ANIMASI GLOW & PULSE -->
+                    <div class="activation-banner">
+                        <h3>Segera Aktivasi Akun Anda</h3>
+                        <h2>Untuk menggunakan layanan tersebut, silakan lakukan aktivasi dan atur kata sandi Anda</h2>
+                        <a href="https://wrdapp69/web/customer/confirm-password" class="btn-aktivasi-glow">
+                            <span>AKTIVASI SEKARANG</span>
+                        </a>
+                    </div>
+
+                    <!-- 2. SEKSI SALIN URL -->
+                    <div class="copy-section">
+                        <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td class="side-stack" valign="middle">
+                                    <div class="copy-label" style="color:#494df4;">TAUTAN CADANGAN</div>
+                                    <div class="copy-title">Tombol diatas tidak berfungsi?</div>
+                                    <div class="copy-instruction">Apabila tombol di atas tidak dapat diklik, silakan salin dan tempel tautan berikut ke browser Anda:</div>
+                                </td>
+                                <td class="side-stack" width="160" align="right" valign="middle">
+                                    <a href="javascript:void(0)" onclick="copyToClipboard()" class="btn-dashed">
+                                        SALIN URL INI
+                                        <svg class="copy-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- 3. SEKSI VIDEO PANDUAN -->
+                    <div class="video-banner-new">
+                        <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td class="video-side-stack" width="60%" valign="middle">
+                                    <div class="video-label">Video Panduan</div>
+                                    <div class="video-title">Panduan Aktivasi Emma</div>
+                                    <div class="video-desc">Untuk melihat panduan lengkap aktivasi akun Emma AXA Mandiri, silakan tonton video yang tersedia.</div>
+                                </td>
+                                <td class="video-side-stack" width="40%" valign="middle" align="right">
+                                    <div class="video-image-placeholder">
+                                        <table width="100%" height="100%">
+                                            <tr>
+                                                <td align="center" valign="middle" style="color: #94a3b8; font-size: 11px;">
+                                                    <img src="images/video.svg">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- 4. Contact & Information Section -->
+                    <div class="info-footer-text">
+                        Anda akan menerima <b>Welcome Points</b> yang akan ditambahkan ke saldo Emma Points/Point Rewards setelah akun Emma AXA Mandiri Anda berhasil diaktivasi.
+                    </div>
+                    
+                    <div class="info-footer-text">
+                        Pastikan fitur <b>“Pop-up blocker atau Redirect Blocking”</b> pada browser Anda dalam kondisi nonaktif sebelum mengakses tautan aktivasi. Kami menyarankan penggunaan browser <b>Google Chrome</b> untuk proses yang lebih optimal.
+                    </div>
+
+                    <div class="info-footer-text" style="margin-top: 25px; border-top: 1px solid #f1f5f9; padding-top: 20px;">
+                        Jika ada pertanyaan lebih lanjut, silakan menghubungi <b>AXA Mandiri Customer Care</b> melalui:
+                        <ul class="contact-list">
+                            <li>• <b>Email:</b> customer@axa-mandiri.co.id</li>
+                            <li>• <b>Telepon:</b> 1500803</li>
+                            <li>• <b>WhatsApp:</b> +6281586086801</li>
+                            <li>• <b>Live Chat:</b> www.axa-mandiri.co.id</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-footer-text" style="margin-top: 25px;">
+                        Hormat Kami,<br>
+                        <b>PT AXA Mandiri Financial Services</b>
+                    </div>
+
+                    <div class="info-footer-text" style="font-size: 11px; color: #94a3b8; font-style: italic;">
+                        Ini adalah email otomatis, mohon tidak membalas email ini.
+                    </div>
+                </td>
+            </tr>
+
+
+            <!-- Footer Regulatory Info -->
+            <tr>
+                <td class="meta-footer">
+                    PT AXA Mandiri Financial Services berizin dan diawasi oleh <b>Otoritas Jasa Keuangan (OJK)</b>.
+                </td>
+            </tr>
+
+             <!-- FULL FOOTER IMAGE -->
+            <tr>
+                <td style="padding: 0;">
+                    <img src="images/sam.png" alt="Hadiah SAM AXA Mandiri" width="100%" style="display: block; width: 100%; height: auto;">
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="copy-toast" style="display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 8px 16px; border-radius: 4px; font-size: 12px; z-index: 1000;">URL berhasil disalin!</div>
+
+    <script>
+        function copyToClipboard() {
+            const url = "https://wrdapp69/web/customer/confirm-password?sessionId=MTM0MzliY2QtNjMyNC00ZDExLWEzMTUtZWQzNjRhZTE1ZGU2";
+            const textArea = document.createElement("textarea");
+            textArea.value = url;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('copy-toast');
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 2000);
+            } catch (err) {}
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
